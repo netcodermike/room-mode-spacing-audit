@@ -1,0 +1,11 @@
+{
+  "command": [
+    "{python}",
+    "app.py"
+  ],
+  "expected": {
+    "mode_count": 5,
+    "closest_spacing_hz": 10.719,
+    "close_pair_count": 1
+  }
+}
