@@ -7,5 +7,52 @@
     "mode_count": 5,
     "closest_spacing_hz": 10.719,
     "close_pair_count": 1
-  }
+  },
+  "edge_cases": [
+    {
+      "name": "exact ceiling includes second harmonic",
+      "input": {
+        "length_m": 1.4,
+        "width_m": 0.5,
+        "height_m": 0.5,
+        "max_hz": 245,
+        "spacing_hz": 122.5
+      },
+      "expected": {
+        "mode_count": 2,
+        "close_pair_count": 1,
+        "closest_spacing_hz": 122.5
+      }
+    },
+    {
+      "name": "narrow band and alternate speed",
+      "encoding": "utf-8-sig",
+      "input": {
+        "length_m": 4,
+        "width_m": 4,
+        "height_m": 2,
+        "min_hz": 85,
+        "max_hz": 85,
+        "sound_speed_m_s": 340,
+        "spacing_hz": 0
+      },
+      "expected": {
+        "mode_count": 3,
+        "close_pair_count": 2,
+        "closest_spacing_hz": 0
+      }
+    },
+    {
+      "name": "inverted band",
+      "input": {
+        "length_m": 4,
+        "width_m": 4,
+        "height_m": 2,
+        "min_hz": 86,
+        "max_hz": 85,
+        "spacing_hz": 0
+      },
+      "error": "min_hz"
+    }
+  ]
 }
